@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الدرس ٢-٨: تأثير دوبلر | أ/ محمد مرسي</title>
+  <style>
+    :root {
+      --navy-deep: #040c1b;
+      --navy-card: #0d2247;
+      --navy-panel: #143266;
+      --gold: #d4af37;
+      --gold-bright: #f7d774;
+      --gold-pale: #fff2be;
+      --gold-glow: rgba(212, 175, 55, 0.32);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --green: #10b981;
+      --red: #ef4444;
+      --cyan: #38bdf8;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+      background: radial-gradient(circle at top center, #112d5e 0%, var(--navy-deep) 88%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #030914 0%, #0d234a 55%, #183c7a 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 1.1rem 1rem 1rem;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .lesson-badge {
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--gold-glow);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .header-sig-pill {
+      padding: 0.22rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 215, 116, 0.65);
+      background: rgba(4, 12, 27, 0.82);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .calligraphy-ar {
+      font-family: 'Diwan Thuluth', 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+      font-weight: 700;
+    }
+
+    .signature-en {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    header h1 {
+      margin: 0.2rem 0;
+      color: var(--gold-bright);
+      font-size: 1.55rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 0.5rem;
+      background: rgba(4, 11, 24, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.38);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .tab-btn {
+      background: var(--navy-card);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #040c1b;
+      border-color: var(--gold-pale);
+    }
+
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 1rem auto;
+      padding: 0 0.8rem 2rem;
+      flex: 1;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--navy-card);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--gold-bright);
+      font-size: 1.2rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      padding-bottom: 0.45rem;
+    }
+
+    .info-banner {
+      background: rgba(20, 50, 102, 0.72);
+      border-right: 4px solid var(--gold);
+      padding: 0.72rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.6rem 0.95rem;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #040c1b;
+    }
+
+    .btn-sound-start {
+      background: var(--green);
+      color: #031b11;
+    }
+
+    .btn-sound-stop {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--navy-panel);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+    }
+
+    canvas {
+      width: 100%;
+      background: #040b18;
+      border: 2px solid rgba(212, 175, 55, 0.58);
+      border-radius: 12px;
+      display: block;
+      touch-action: none;
+    }
+
+    .sub-canvas-label {
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      margin: 0.8rem 0 0.35rem;
+      font-weight: 700;
+    }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.9rem;
+    }
+
+    .ctrl-box {
+      background: var(--navy-panel);
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+
+    .ctrl-box.is-target {
+      border: 1.5px dashed var(--gold-bright);
+      background: rgba(4, 12, 27, 0.75);
+    }
+
+    .target-selector-box {
+      background: linear-gradient(135deg, rgba(4, 12, 27, 0.95), rgba(20, 50, 102, 0.9));
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .target-selector-box label {
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    label { display: block; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    input[type="range"] { width: 100%; accent-color: var(--gold-bright); }
+    input[type="number"], select {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: var(--navy-deep);
+      color: #fff;
+      font-size: 0.96rem;
+    }
+
+    input[type="number"]:disabled {
+      background: rgba(4, 11, 24, 0.5);
+      color: var(--gold-bright);
+      border-color: rgba(212, 175, 55, 0.25);
+      font-weight: 700;
+      cursor: not-allowed;
+    }
+
+    .unknown-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #040c1b;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.08rem 0.45rem;
+      border-radius: 6px;
+      margin-right: 0.35rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+    }
+
+    .stat-card {
+      background: var(--navy-deep);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 0.7rem;
+      text-align: center;
+    }
+
+    .stat-card span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+    .stat-card strong { font-size: 1.1rem; color: var(--gold-bright); }
+
+    .formula-box {
+      background: var(--navy-deep);
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+      direction: ltr;
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin: 0.75rem 0;
+    }
+
+    .live-law-panel {
+      background: linear-gradient(135deg, rgba(4, 12, 27, 0.95), rgba(20, 50, 102, 0.85));
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin: 0.85rem 0;
+      text-align: center;
+    }
+
+    .live-law-title {
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .live-law-eq {
+      direction: ltr;
+      font-family: 'Courier New', monospace;
+      font-size: 1.0rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(4, 11, 24, 0.85);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      margin: 0.35rem 0;
+      overflow-x: auto;
+    }
+
+    .live-law-explain {
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+      font-weight: 700;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 0.6rem 0;
+      font-size: 0.84rem;
+      background: rgba(4, 11, 24, 0.75);
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .spectrum {
+      height: 50px;
+      border-radius: 10px;
+      position: relative;
+      margin: 0.45rem 0 1rem;
+      background: linear-gradient(to left, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6);
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      overflow: hidden;
+    }
+
+    .spec-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #040b18;
+    }
+
+    .quiz-q {
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .quiz-opt {
+      display: block;
+      background: var(--navy-deep);
+      border: 1px solid #2b4c7e;
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      margin: 0.4rem 0;
+      cursor: pointer;
+    }
+
+    footer {
+      background: linear-gradient(180deg, #061024 0%, #030812 100%);
+      border-top: 3px solid var(--gold);
+      padding: 1.35rem 0.9rem;
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .ornate-signature-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #0b1e3d 0%, #143061 50%, #0b1e3d 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1rem 1.3rem;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.26);
+    }
+
+    .ornate-divider {
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      letter-spacing: 5px;
+      margin-bottom: 0.2rem;
+    }
+
+    .sig-ar-main {
+      font-family: 'Diwan Thuluth', 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 0.1rem 0;
+    }
+
+    .sig-en-main {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--gold-pale);
+      letter-spacing: 1px;
+      margin: 0.1rem 0 0.35rem;
+      direction: ltr;
+    }
+
+    .sig-caption {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      padding-top: 0.45rem;
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-meta">
+    <span class="lesson-badge">الفيزياء • الصف الثاني الثانوي • الدرس ٢ – ٨</span>
+    <span class="header-sig-pill">
+      <span class="calligraphy-ar" style="font-size:1.15rem;">أ/ محمد مرسي</span>
+      <span>•</span>
+      <span class="signature-en" style="font-size:0.94rem;">P. Mohamed Morsy</span>
+    </span>
+  </div>
+  <h1>مختبر تأثير دوبلر التفاعلي (Doppler Effect)</h1>
+  <p>محاكاة بصرية وصوتية حية لتغيّر التردد والطول الموجي للموجات الصوتية والضوئية</p>
+</header>
+
+<nav class="nav-tabs">
+  <button type="button" class="tab-btn active" data-tab="tab-sim">١. المحاكاة الصوتية والبصرية</button>
+  <button type="button" class="tab-btn" data-tab="tab-med">٢. دوبلر الطبي (تدفق الدم)</button>
+  <button type="button" class="tab-btn" data-tab="tab-calc">٣. حاسبة تردد الصوت</button>
+  <button type="button" class="tab-btn" data-tab="tab-light">٤. إزاحة دوبلر للضوء</button>
+  <button type="button" class="tab-btn" data-tab="tab-quiz">٥. اختبر فهمك (١٠ أسئلة)</button>
+</nav>
+
+<main>
+  <!-- ١. المحاكاة الصوتية والبصرية -->
+  <section id="tab-sim" class="panel active">
+    <div class="card">
+      <h2>١. تجربة مرور مصدر صوتي متحرك أمام مراقب</h2>
+      <div class="info-banner">
+        <strong>تفاعل حي بالصوت والصورة:</strong> السيارة تتحرك وتُطلق حلقات الموجات الصوتية تلقائيًا. اضغط على <strong>«🔊 تشغيل الصوت الحي»</strong> لسماع تغيّر النغمة، أو اسحب <strong>المراقب</strong> بإصبعك داخل اللوحة.
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-sound-start" id="soundToggleBtn">🔊 تشغيل الصوت الحي</button>
+        <button type="button" class="btn btn-gold" id="btnSidewalk">🚑 مرور على الرصيف (تغيّر تدريجي)</button>
+        <button type="button" class="btn btn-outline" id="btnDirect">📏 حركة خطية مباشرة (d = 0)</button>
+        <button type="button" class="btn btn-outline" id="pauseBtn">⏸ إيقاف مؤقت</button>
+        <button type="button" class="btn btn-outline" id="modeBtn">التبديل إلى: تجربة الهاتف (600 Hz)</button>
+      </div>
+
+      <canvas id="simCanvas" width="940" height="330"></canvas>
+
+      <div class="sub-canvas-label">📈 منحنى التردد اللحظي الملاحظ (f') أثناء الاقتراب والعبور والابتعاد:</div>
+      <canvas id="graphCanvas" width="940" height="125"></canvas>
+
+      <div class="grid-controls">
+        <div class="ctrl-box">
+          <label>سرعة المصدر (v<sub>s</sub>): <strong id="lblVs" style="color:var(--gold-bright)">110</strong> م/ث</label>
+          <input type="range" id="rngVs" min="0" max="200" value="110" />
+        </div>
+        <div class="ctrl-box">
+          <label>التردد الأصلي للمصدر (f<sub>s</sub>): <strong id="lblFs" style="color:var(--gold-bright)">600</strong> هرتز</label>
+          <input type="range" id="rngFs" min="300" max="900" step="20" value="600" />
+        </div>
+        <div class="ctrl-box">
+          <label>بُعد المراقب الجانبي عن الطريق (d): <strong id="lblDist" style="color:var(--gold-bright)">35</strong> م</label>
+          <input type="range" id="rngDist" min="0" max="90" step="5" value="35" />
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>حالة الحركة والزاوية (θ)</span>
+          <strong id="stPhase">يقترب (θ = 14°)</strong>
+        </div>
+        <div class="stat-card">
+          <span>السرعة القطرية (v<sub>s</sub> cos θ)</span>
+          <strong id="stVrad">+106.7 m/s</strong>
+        </div>
+        <div class="stat-card">
+          <span>التردد الملاحظ اللحظي (f')</span>
+          <strong id="stFobs">874.3 Hz</strong>
+        </div>
+        <div class="stat-card">
+          <span>الطول الموجي الملاحظ (λ')</span>
+          <strong id="stLobs">0.39 m</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٢. دوبلر الطبي -->
+  <section id="tab-med" class="panel">
+    <div class="card">
+      <h2>٢. قياس دوبلر بالموجات فوق الصوتية لتدفق الدم</h2>
+      <div class="info-banner">
+        تُحدث خلايا الدم المتحركة <strong>إزاحة دوبلر مرتين</strong>: <strong>(١)</strong> عند استقبالها موجات المسبار كمراقب متحرك، و<strong>(٢)</strong> عند ارتداد/تشتت الموجات من الخلية عائدةً إلى المسبار كمصدر متحرك.
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-gold" id="btnBloodPulse">📡 تتبّع نبضة إرسال وارتداد واحدة</button>
+        <button type="button" class="btn btn-outline" id="btnBloodContinuous">🔄 موجات مستمرة (إرسال + ارتداد)</button>
+        <button type="button" class="btn btn-outline" id="btnBloodToggle">⏸ إيقاف / تشغيل الحركة</button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><span class="dot" style="background:#38bdf8;"></span> <strong>١. موجات مرسلة من المسبار (f₀)</strong></span>
+        <span class="legend-item"><span class="dot" style="background:#f7d774;"></span> <strong>نقطة التصادم والانعكاس بالخلية</strong></span>
+        <span class="legend-item"><span class="dot" style="background:#10b981;"></span> <strong>٢. صدى مرتد متقارب (اقتراب: f<sub>echo</sub> &gt; f₀)</strong></span>
+        <span class="legend-item"><span class="dot" style="background:#f97316;"></span> <strong>٢. صدى مرتد متباعد (ابتعاد: f<sub>echo</sub> &lt; f₀)</strong></span>
+      </div>
+
+      <canvas id="bloodCanvas" width="940" height="310"></canvas>
+
+      <div class="live-law-panel">
+        <div class="live-law-title">📐 مرحلتا إزاحة دوبلر المزدوجة في تدفق الدم (زاوية المسبار θ = 45°):</div>
+        <div class="live-law-eq" id="liveBloodStage1">١) استقبال خلية الدم (مراقب متحرك): f₁ = 5.0000 MHz</div>
+        <div class="live-law-eq" id="liveBloodStage2" style="color:var(--gold-bright);">٢) ارتداد الصدى للمسبار (مصدر متحرك): f_echo = 5.0039 MHz  ⇒  Δf ≈ 2·f₀·(v·cos45°)/c = +3.90 kHz</div>
+      </div>
+
+      <div class="grid-controls">
+        <div class="ctrl-box">
+          <label>سرعة تدفق خلايا الدم (v): <strong id="lblBloodV" style="color:var(--gold-bright)">0.60</strong> م/ث</label>
+          <input type="range" id="rngBloodV" min="0" max="1.5" step="0.05" value="0.60" />
+        </div>
+        <div class="ctrl-box">
+          <label>اتجاه حركة الدم بالنسبة للمسبار:</label>
+          <select id="selBloodDir">
+            <option value="toward">تتحرك نحو المسبار (تتقارب موجات الصدى المرتدة)</option>
+            <option value="away">تبتعد عن المسبار (تتباعد موجات الصدى المرتدة)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>تردد المسبار المُرسَل (f₀)</span>
+          <strong>5.0000 MHz</strong>
+        </div>
+        <div class="stat-card">
+          <span>تردد الصدى المرتد للمسبار (f<sub>echo</sub>)</span>
+          <strong id="stBloodEcho">5.0039 MHz</strong>
+        </div>
+        <div class="stat-card">
+          <span>مقدار إزاحة دوبلر المزدوجة (Δf)</span>
+          <strong id="stBloodShift">+3.90 kHz</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٣. حاسبة قانون دوبلر المطورة لحساب أي مجهول -->
+  <section id="tab-calc" class="panel">
+    <div class="card">
+      <h2>٣. حاسبة قانون دوبلر للموجات الصوتية (حساب أي مجهول)</h2>
+      <div class="formula-box">f' = f<sub>s</sub> × (v ± v<sub>o</sub>) / (v ∓ v<sub>s</sub>)</div>
+
+      <div class="target-selector-box">
+        <label for="selUnknown">🎯 اختر المجهول المطلوب حسابه:</label>
+        <select id="selUnknown">
+          <option value="fp">التردد الملاحظ / المسموع (f') — بوحدة Hz</option>
+          <option value="fs">التردد الأصلي للمصدر (f_s) — بوحدة Hz</option>
+          <option value="vs">سرعة المصدر (v_s) — بوحدة m/s</option>
+          <option value="vo">سرعة المراقب (v_o) — بوحدة m/s</option>
+          <option value="v">سرعة الصوت في الوسط (v) — بوحدة m/s</option>
+        </select>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-outline" id="ex1">مثال ١: حساب f' (قطار يقترب)</button>
+        <button type="button" class="btn btn-outline" id="ex2">مثال ٢: حساب تردد المصدر f<sub>s</sub></button>
+        <button type="button" class="btn btn-outline" id="ex3">مثال ٣: حساب سرعة المصدر v<sub>s</sub></button>
+        <button type="button" class="btn btn-outline" id="ex4">مثال ٤: حساب سرعة المراقب v<sub>o</sub></button>
+      </div>
+
+      <div class="grid-controls">
+        <div class="ctrl-box" id="boxFp">
+          <label id="lblCalcFp">التردد الملاحظ / المسموع f' (Hz):</label>
+          <input type="number" id="inFp" value="765" step="any" />
+        </div>
+        <div class="ctrl-box" id="boxFs">
+          <label id="lblCalcFs">تردد المصدر الأصلي f<sub>s</sub> (Hz):</label>
+          <input type="number" id="inFs" value="720" step="any" />
+        </div>
+        <div class="ctrl-box" id="boxVs">
+          <label id="lblCalcVs">سرعة المصدر v<sub>s</sub> (m/s):</label>
+          <input type="number" id="inVs" value="20" min="0" step="any" />
+        </div>
+        <div class="ctrl-box">
+          <label>اتجاه حركة المصدر:</label>
+          <select id="selS">
+            <option value="auto" id="optSAuto" hidden>تحديد الاتجاه تلقائيًا من الترددات</option>
+            <option value="toward">يقترب من المراقب</option>
+            <option value="away">يبتعد عن المراقب</option>
+            <option value="still">ساكن (v_s = 0)</option>
+          </select>
+        </div>
+        <div class="ctrl-box" id="boxVo">
+          <label id="lblCalcVo">سرعة المراقب v<sub>o</sub> (m/s):</label>
+          <input type="number" id="inVo" value="0" min="0" step="any" />
+        </div>
+        <div class="ctrl-box">
+          <label>اتجاه حركة المراقب:</label>
+          <select id="selO">
+            <option value="auto" id="optOAuto" hidden>تحديد الاتجاه تلقائيًا من الترددات</option>
+            <option value="still">ساكن (v_o = 0)</option>
+            <option value="toward">يقترب من المصدر</option>
+            <option value="away">يبتعد عن المصدر</option>
+          </select>
+        </div>
+        <div class="ctrl-box" id="boxV">
+          <label id="lblCalcV">سرعة الصوت في الهواء v (m/s):</label>
+          <input type="number" id="inV" value="340" min="1" step="any" />
+        </div>
+      </div>
+
+      <div class="stat-card" style="margin-top:1rem;">
+        <span id="outTitle">التردد الملاحظ الذي يسمعه المراقب (f')</span>
+        <strong id="outFreq" style="font-size:1.7rem;">765.00 Hz</strong>
+        <p id="outLaw" style="margin:0.45rem 0 0.2rem; color:#38bdf8; direction:ltr; font-family:monospace; font-size:0.95rem;"></p>
+        <p id="outSteps" style="margin:0.2rem 0 0; color:var(--gold-bright); direction:ltr; font-family:monospace; font-size:0.98rem;"></p>
+        <p id="outNote" style="margin:0.45rem 0 0; color:var(--text-muted); font-weight:700;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٤. إزاحة دوبلر للضوء وحركة المجرات -->
+  <section id="tab-light" class="panel">
+    <div class="card">
+      <h2>٤. تأثير دوبلر للضوء وحركة المجرات</h2>
+      <div class="info-banner">
+        راقب انضغاط الموجات <strong>أمام</strong> حركة المجرة (<span style="color:#38bdf8;font-weight:bold;">انزياح نحو الأزرق</span>) وتمدّدها <strong>خلف</strong> حركة المجرة (<span style="color:#ef4444;font-weight:bold;">انزياح نحو الأحمر</span>) في الوقت نفسه: فعندما تقترب المجرة من الأرض تكون الجبهة المواجهة للأرض <span style="color:#38bdf8;font-weight:bold;">زرقاء</span> والجهة الأخرى <span style="color:#ef4444;font-weight:bold;">حمراء</span>، والعكس عند الابتعاد.
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-gold" id="btnGalRecede">🔴 مجرة تبتعد عن الأرض (أحمر جهتنا / أزرق خلفها)</button>
+        <button type="button" class="btn btn-outline" id="btnGalStop">⚪ مجرة ساكنة (v = 0)</button>
+        <button type="button" class="btn btn-outline" id="btnGalApproach">🔵 مجرة تقترب من الأرض (أزرق جهتنا / أحمر خلفها)</button>
+      </div>
+
+      <canvas id="galaxyCanvas" width="940" height="260"></canvas>
+
+      <div class="live-law-panel">
+        <div class="live-law-title">📐 قانون دوبلر للضوء والتعويض المباشر للضوء الواصل إلى الأرض:</div>
+        <div class="live-law-eq" style="color:var(--gold-bright);">Δf / f = Δλ / λ ≈ v / c &nbsp;&nbsp;|&nbsp;&nbsp; c = 3.00 × 10⁸ m/s</div>
+        <div class="live-law-eq" id="liveLightFormula">Δλ / 656 = 0 / (3.00 × 10⁸) = 0.0000 &nbsp;⇒&nbsp; λ' = 656.0 nm</div>
+        <div class="live-law-explain" id="liveLightExplain" style="color:var(--gold-bright);">المجرة ساكنة: لا يحدث تغيّر في الطول الموجي أو التردد المرصود.</div>
+      </div>
+
+      <div class="ctrl-box">
+        <label>السرعة الشعاعية للمجرة بالنسبة للأرض (v): <strong id="lblGalV" style="color:var(--gold-bright)">18,000</strong> كم/ث (<span id="lblGalState">تبتعد عن الأرض</span>)</label>
+        <input type="range" id="rngGal" min="-30000" max="30000" step="500" value="18000" />
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>الإزاحة الكسرية جهة الأرض (Δλ / λ)</span>
+          <strong id="stFrac">+0.0600</strong>
+        </div>
+        <div class="stat-card">
+          <span>مقدار التغيّر جهة الأرض (Δλ)</span>
+          <strong id="stDeltaL">+39.4 nm</strong>
+        </div>
+        <div class="stat-card">
+          <span>خط الهيدروجين Hα المرصود بالأرض (المرجعي 656 nm)</span>
+          <strong id="stHa">695.4 nm</strong>
+        </div>
+      </div>
+
+      <p style="margin:0.9rem 0 0.2rem;"><strong>١. الطيف المرجعي للهيدروجين في المختبر (ساكن):</strong></p>
+      <div class="spectrum" id="specRef"></div>
+      <p style="margin-bottom:0.2rem;"><strong>٢. طيف المجرة المرصود في تلسكوبات الأرض:</strong></p>
+      <div class="spectrum" id="specObs"></div>
+    </div>
+  </section>
+
+  <!-- ٥. الاختبار التفاعلي -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <h2>٥. اختبر فهمك لدرس تأثير دوبلر (١٠ أسئلة)</h2>
+      <div id="quizContainer"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center; margin-top:1rem;">
+        <button type="button" class="btn btn-gold" id="btnGradeQuiz">✔ اعتمد الإجابات واعرض النتيجة</button>
+        <strong id="quizScore" style="color:var(--gold-bright); font-size:1.1rem;"></strong>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ornate-signature-card">
+    <div class="ornate-divider">❖ ═══ ❁ ═══ ❖</div>
+    <div class="sig-ar-main">أ/ محمد مرسي</div>
+    <div class="sig-en-main">P. Mohamed Morsy</div>
+    <div class="sig-caption">مختبر الفيزياء التفاعلي • درس تأثير دوبلر (٢–٨) • جميع الحقوق محفوظة © ٢٠٢٦</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function initApp() {
+    var actx = null, osc = null, gainNode = null, soundActive = false;
+
+    function stopLiveAudio() {
+      if (!soundActive && !actx && !osc) return;
+      try { if (osc) { osc.stop(); osc.disconnect(); } } catch (err) {}
+      try { if (gainNode) { gainNode.disconnect(); } } catch (err) {}
+      try { if (actx) { actx.close(); } } catch (err) {}
+      osc = null;
+      gainNode = null;
+      actx = null;
+      soundActive = false;
+
+      var btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = '🔊 تشغيل الصوت الحي';
+        btn.className = 'btn btn-sound-start';
+      }
+    }
+
+    function startLiveAudio() {
+      if (soundActive) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = new AC();
+      if (actx.state === 'suspended') actx.resume();
+      osc = actx.createOscillator();
+      gainNode = actx.createGain();
+      osc.type = 'triangle';
+      gainNode.gain.setValueAtTime(0.32, actx.currentTime);
+      osc.connect(gainNode);
+      gainNode.connect(actx.destination);
+      osc.start();
+      soundActive = true;
+
+      var btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = '🔇 إيقاف الصوت';
+        btn.className = 'btn btn-sound-stop';
+      }
+    }
+
+    function toggleLiveAudio() {
+      if (soundActive) {
+        stopLiveAudio();
+      } else {
+        startLiveAudio();
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopLiveAudio();
+      }
+    });
+    window.addEventListener('pagehide', stopLiveAudio);
+    window.addEventListener('beforeunload', stopLiveAudio);
+
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        if (target !== 'tab-sim') {
+          stopLiveAudio();
+        }
+        document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+        tabBtns.forEach(function (b) { b.classList.remove('active'); });
+        var el = document.getElementById(target);
+        if (el) el.classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+    // ================= ١. المحاكاة الصوتية والبصرية =================
+    var simPanel = document.getElementById('tab-sim');
+    var canvas = document.getElementById('simCanvas');
+    var ctx = canvas.getContext('2d');
+    var gCanvas = document.getElementById('graphCanvas');
+    var gCtx = gCanvas.getContext('2d');
+
+    var vSound = 340;
+    var isRunning = true;
+    var isPhoneMode = false;
+    var srcX = 65;
+    var srcY = 120;
+    var obsX = 480;
+    var circles = [
+      { x: 35, y: 120, r: 42 },
+      { x: 50, y: 120, r: 21 }
+    ];
+    var freqHistory = [];
+    var tick = 0;
+
+    var dragging = false;
+    function updateObserverFromPointer(e) {
+      var r = canvas.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      var px = ((clientX - r.left) / r.width) * canvas.width;
+      var py = ((clientY - r.top) / r.height) * canvas.height;
+      obsX = Math.max(75, Math.min(canvas.width - 75, px));
+      var newDist = Math.round(Math.max(0, Math.min(90, (py - (srcY + 18)) / 2.1)) / 5) * 5;
+      document.getElementById('rngDist').value = newDist;
+    }
+
+    canvas.addEventListener('pointerdown', function (e) { dragging = true; updateObserverFromPointer(e); });
+    window.addEventListener('pointermove', function (e) { if (dragging) updateObserverFromPointer(e); });
+    window.addEventListener('pointerup', function () { dragging = false; });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', toggleLiveAudio);
+
+    function triggerPassDemo(distVal) {
+      document.getElementById('rngDist').value = distVal;
+      srcX = 45;
+      circles = [];
+      freqHistory = [];
+      isRunning = true;
+      document.getElementById('pauseBtn').textContent = '⏸ إيقاف مؤقت';
+      if (!soundActive) startLiveAudio();
+    }
+
+    document.getElementById('btnSidewalk').addEventListener('click', function () { triggerPassDemo(35); });
+    document.getElementById('btnDirect').addEventListener('click', function () { triggerPassDemo(0); });
+
+    document.getElementById('pauseBtn').addEventListener('click', function () {
+      isRunning = !isRunning;
+      this.textContent = isRunning ? '⏸ إيقاف مؤقت' : '▶ استئناف';
+    });
+
+    document.getElementById('modeBtn').addEventListener('click', function () {
+      isPhoneMode = !isPhoneMode;
+      this.textContent = isPhoneMode
+        ? 'التبديل إلى: سيارة الإسعاف'
+        : 'التبديل إلى: تجربة الهاتف (600 Hz)';
+      document.getElementById('rngVs').value = isPhoneMode ? 45 : 110;
+      document.getElementById('rngFs').value = 600;
+      srcX = 50;
+      circles = [];
+      freqHistory = [];
+    });
+
+    function drawFrequencyGraph(fs) {
+      gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+      var midY = gCanvas.height / 2;
+
+      gCtx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+      gCtx.setLineDash([6, 6]);
+      gCtx.beginPath();
+      gCtx.moveTo(0, midY);
+      gCtx.lineTo(gCanvas.width, midY);
+      gCtx.stroke();
+      gCtx.setLineDash([]);
+
+      gCtx.fillStyle = '#f7d774';
+      gCtx.font = 'bold 12px Tahoma, Arial';
+      gCtx.fillText('التردد الأصلي f_s = ' + fs + ' Hz', 12, midY - 6);
+      gCtx.fillStyle = '#10b981';
+      gCtx.fillText('▲ أعلى (اقتراب)', gCanvas.width - 115, 18);
+      gCtx.fillStyle = '#ef4444';
+      gCtx.fillText('▼ أقل (ابتعاد)', gCanvas.width - 110, gCanvas.height - 8);
+
+      if (freqHistory.length < 2) return;
+      gCtx.strokeStyle = '#38bdf8';
+      gCtx.lineWidth = 3;
+      gCtx.beginPath();
+      for (var i = 0; i < freqHistory.length; i++) {
+        var pt = freqHistory[i];
+        var ratio = (pt.f - fs) / (fs * 0.55);
+        var y = Math.max(10, Math.min(gCanvas.height - 10, midY - ratio * (midY - 12)));
+        if (i === 0) gCtx.moveTo(pt.x, y);
+        else gCtx.lineTo(pt.x, y);
+      }
+      gCtx.stroke();
+    }
+
+    function stepSimulation() {
+      var isSimVisible = !document.hidden && simPanel && simPanel.classList.contains('active');
+      if (!isSimVisible) {
+        if (soundActive) stopLiveAudio();
+        return;
+      }
+
+      var vs = Number(document.getElementById('rngVs').value);
+      var fs = Number(document.getElementById('rngFs').value);
+      var distMeters = Number(document.getElementById('rngDist').value);
+
+      document.getElementById('lblVs').textContent = vs;
+      document.getElementById('lblFs').textContent = fs;
+      document.getElementById('lblDist').textContent = distMeters;
+
+      var scalePxPerMeter = 2.1;
+      var obsY = srcY + 18 + distMeters * scalePxPerMeter;
+      var dxMeters = (obsX - srcX) / scalePxPerMeter;
+      var dyMeters = distMeters;
+      var rMeters = Math.hypot(dxMeters, dyMeters);
+
+      var cosTheta = rMeters > 0.001 ? (dxMeters / rMeters) : 0;
+      var vRadial = vs * cosTheta;
+      var angleDeg = Math.round(Math.acos(Math.max(-1, Math.min(1, cosTheta))) * (180 / Math.PI));
+
+      var fObs = vs === 0 ? fs : fs * (vSound / (vSound - vRadial));
+      var lObs = vSound / fObs;
+
+      var stEl = document.getElementById('stPhase');
+      if (vs === 0) {
+        stEl.textContent = 'مصدر ساكن (θ = ' + angleDeg + '°)';
+        stEl.style.color = '#f7d774';
+      } else if (dxMeters > 1.5) {
+        stEl.textContent = 'يقترب (θ = ' + angleDeg + '°)';
+        stEl.style.color = '#10b981';
+      } else if (dxMeters < -1.5) {
+        stEl.textContent = 'يبتعد (θ = ' + angleDeg + '°)';
+        stEl.style.color = '#ef4444';
+      } else {
+        stEl.textContent = 'لحظة العبور (θ ≈ 90°)';
+        stEl.style.color = '#38bdf8';
+      }
+
+      document.getElementById('stVrad').textContent = (vRadial >= 0 ? '+' : '') + vRadial.toFixed(1) + ' m/s';
+      document.getElementById('stFobs').textContent = fObs.toFixed(1) + ' Hz';
+      document.getElementById('stLobs').textContent = lObs.toFixed(2) + ' m';
+
+      if (soundActive && osc && gainNode && actx) {
+        if (actx.state === 'suspended') actx.resume();
+        osc.frequency.setValueAtTime(Math.max(120, fObs), actx.currentTime);
+        var proximity = 1 / (1 + (rMeters / 130) * (rMeters / 130));
+        gainNode.gain.setValueAtTime(0.16 + 0.36 * proximity, actx.currentTime);
+      }
+
+      var waveSpeed = 3.2;
+      if (isRunning) {
+        srcX += (vs / vSound) * waveSpeed * 2.15;
+        if (srcX > canvas.width - 35) {
+          srcX = 45;
+          circles = [];
+          freqHistory = [];
+        }
+        tick++;
+        var emitStep = Math.max(6, Math.round(11500 / fs));
+        if (tick % emitStep === 0) {
+          circles.push({ x: srcX, y: srcY, r: 0 });
+        }
+        for (var i = 0; i < circles.length; i++) circles[i].r += waveSpeed;
+        circles = circles.filter(function (c) { return c.r < canvas.width; });
+
+        freqHistory.push({ x: srcX, f: fObs });
+        if (freqHistory.length > 520) freqHistory.shift();
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0d2247';
+      ctx.fillRect(0, srcY - 20, canvas.width, 40);
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.48)';
+      ctx.setLineDash([16, 12]);
+      ctx.beginPath();
+      ctx.moveTo(0, srcY);
+      ctx.lineTo(canvas.width, srcY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = 'rgba(247, 215, 116, 0.45)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(obsX, 15);
+      ctx.lineTo(obsX, canvas.height - 15);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(srcX, srcY);
+      ctx.lineTo(obsX, obsY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 13px Tahoma, Arial';
+      ctx.fillText('θ = ' + angleDeg + '°', (srcX + obsX) / 2 + 8, (srcY + obsY) / 2 - 6);
+
+      for (var j = 0; j < circles.length; j++) {
+        var c = circles[j];
+        var alpha = Math.max(0.08, 1 - c.r / 650);
+        ctx.strokeStyle = 'rgba(247, 215, 116, ' + alpha + ')';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#d4af37';
+      ctx.beginPath();
+      ctx.arc(obsX, obsY, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 12px Tahoma, Arial';
+      ctx.fillText('المراقب (اسحب)', obsX - 40, Math.min(canvas.height - 8, obsY + 27));
+
+      if (!isPhoneMode) {
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(srcX - 28, srcY - 15, 56, 30);
+        ctx.strokeStyle = '#f7d774';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(srcX - 28, srcY - 15, 56, 30);
+        ctx.fillStyle = (Math.floor(tick / 8) % 2 === 0) ? '#f7d774' : '#ef4444';
+        ctx.fillRect(srcX - 6, srcY - 21, 12, 6);
+        ctx.fillStyle = '#f7d774';
+        ctx.fillText('🚑 إسعاف', srcX - 25, srcY - 27);
+      } else {
+        ctx.fillStyle = '#f7d774';
+        ctx.beginPath();
+        ctx.arc(srcX, srcY, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#040c1b';
+        ctx.fillRect(srcX + 4, srcY - 7, 7, 12);
+        ctx.fillStyle = '#f7d774';
+        ctx.fillText('📱 هاتف (600 Hz)', srcX - 44, srcY - 23);
+      }
+
+      drawFrequencyGraph(fs);
+    }
+
+    // ================= ٢. دوبلر الطبي (إرسال + ارتداد الموجات من خلايا الدم) =================
+    var medPanel = document.getElementById('tab-med');
+    var bCanvas = document.getElementById('bloodCanvas');
+    var bCtx = bCanvas.getContext('2d');
+    var bloodRunning = true;
+    var singlePulseMode = false;
+
+    var cells = [];
+    for (var k = 0; k < 12; k++) {
+      cells.push({
+        x: k * 78 + 40,
+        y: 162 + ((k % 3) - 1) * 26,
+        flash: 0
+      });
+    }
+
+    var probeX = 720;
+    var probeY = 48;
+    var beamTargetX = 535;
+    var beamTargetY = 175;
+    var beamDist = Math.hypot(probeX - beamTargetX, beamTargetY - probeY);
+
+    var txWaves = [];
+    var echoWaves = [];
+    var probeFlash = 0;
+    var bTick = 0;
+
+    function resetBloodWaves(isPulse) {
+      singlePulseMode = isPulse;
+      txWaves = [{ r: 10, reflected: false }];
+      echoWaves = [];
+      probeFlash = 0;
+      bloodRunning = true;
+      document.getElementById('btnBloodToggle').textContent = '⏸ إيقاف / تشغيل الحركة';
+    }
+
+    document.getElementById('btnBloodPulse').addEventListener('click', function () {
+      resetBloodWaves(true);
+    });
+
+    document.getElementById('btnBloodContinuous').addEventListener('click', function () {
+      resetBloodWaves(false);
+    });
+
+    document.getElementById('btnBloodToggle').addEventListener('click', function () {
+      bloodRunning = !bloodRunning;
+      this.textContent = bloodRunning ? '⏸ إيقاف / تشغيل الحركة' : '▶ استئناف الحركة';
+    });
+
+    function drawArrowHead(ctx2d, fromX, fromY, toX, toY, color) {
+      var angle = Math.atan2(toY - fromY, toX - fromX);
+      var len = 10;
+      ctx2d.fillStyle = color;
+      ctx2d.beginPath();
+      ctx2d.moveTo(toX, toY);
+      ctx2d.lineTo(toX - len * Math.cos(angle - Math.PI / 6), toY - len * Math.sin(angle - Math.PI / 6));
+      ctx2d.lineTo(toX - len * Math.cos(angle + Math.PI / 6), toY - len * Math.sin(angle + Math.PI / 6));
+      ctx2d.closePath();
+      ctx2d.fill();
+    }
+
+    function stepBlood() {
+      if (document.hidden || !medPanel || !medPanel.classList.contains('active')) return;
+
+      var vBlood = Number(document.getElementById('rngBloodV').value);
+      var dir = document.getElementById('selBloodDir').value;
+      document.getElementById('lblBloodV').textContent = vBlood.toFixed(2);
+
+      var cTissue = 1540;
+      var fProbe = 5.0;
+      var cos45 = 0.7071;
+      var sign = dir === 'toward' ? 1 : -1;
+
+      var f1 = fProbe * (1 + (sign * vBlood * cos45) / cTissue);
+      var fEcho = f1 / (1 - (sign * vBlood * cos45) / cTissue);
+      var deltaF_kHz = (fEcho - fProbe) * 1000;
+
+      document.getElementById('stBloodEcho').textContent = fEcho.toFixed(4) + ' MHz';
+      document.getElementById('stBloodShift').textContent = (deltaF_kHz >= 0 ? '+' : '') + deltaF_kHz.toFixed(2) + ' kHz';
+
+      document.getElementById('liveBloodStage1').textContent =
+        '١) استقبال خلية الدم (مراقب متحرك):  f₁ = ' + f1.toFixed(4) + ' MHz' +
+        (vBlood === 0 ? ' (لا تغيّر)' : (dir === 'toward' ? ' (أعلى من f₀)' : ' (أقل من f₀)'));
+
+      var stage2El = document.getElementById('liveBloodStage2');
+      stage2El.textContent =
+        '٢) ارتداد الصدى للمسبار (مصدر متحرك):  f_echo = ' + fEcho.toFixed(4) + ' MHz   ⇒   Δf ≈ ' +
+        (deltaF_kHz >= 0 ? '+' : '') + deltaF_kHz.toFixed(2) + ' kHz';
+      stage2El.style.color = vBlood === 0 ? '#f7d774' : (dir === 'toward' ? '#10b981' : '#f97316');
+
+      if (bloodRunning) {
+        bTick++;
+        if (probeFlash > 0) probeFlash--;
+
+        var cellStep = sign * vBlood * 2.8;
+        for (var i = 0; i < cells.length; i++) {
+          cells[i].x += cellStep;
+          if (cells[i].flash > 0) cells[i].flash--;
+          if (cells[i].x > bCanvas.width - 30) cells[i].x = 30;
+          if (cells[i].x < 30) cells[i].x = bCanvas.width - 30;
+        }
+
+        if (!singlePulseMode) {
+          if (bTick % 16 === 0) {
+            txWaves.push({ r: 8, reflected: false });
+          }
+        } else {
+          if (txWaves.length === 0 && echoWaves.length === 0) {
+            txWaves.push({ r: 8, reflected: false });
+          }
+        }
+
+        var waveSpeed = singlePulseMode ? 2.4 : 3.0;
+        for (var tIdx = 0; tIdx < txWaves.length; tIdx++) {
+          var tw = txWaves[tIdx];
+          tw.r += waveSpeed;
+
+          if (!tw.reflected && tw.r >= beamDist - 12) {
+            tw.reflected = true;
+
+            var bestCell = cells[0];
+            var minD = 9999;
+            for (var ci = 0; ci < cells.length; ci++) {
+              var d = Math.abs(cells[ci].x - beamTargetX);
+              if (d < minD) {
+                minD = d;
+                bestCell = cells[ci];
+              }
+            }
+            bestCell.flash = 14;
+
+            echoWaves.push({
+              ox: bestCell.x,
+              oy: bestCell.y,
+              r: 10
+            });
+          }
+        }
+        txWaves = txWaves.filter(function (tw) { return tw.r < beamDist + 48; });
+
+        for (var eIdx = 0; eIdx < echoWaves.length; eIdx++) {
+          var ew = echoWaves[eIdx];
+          ew.r += waveSpeed;
+          var distToProbe = Math.hypot(probeX - ew.ox, ew.oy - probeY);
+          if (Math.abs(ew.r - distToProbe) < waveSpeed * 1.2) {
+            probeFlash = 10;
+          }
+        }
+        echoWaves = echoWaves.filter(function (ew) {
+          var distToProbe = Math.hypot(probeX - ew.ox, ew.oy - probeY);
+          return ew.r < distToProbe + 25;
+        });
+      }
+
+      bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+
+      bCtx.fillStyle = '#330b14';
+      bCtx.fillRect(0, 115, bCanvas.width, 130);
+      bCtx.strokeStyle = '#d4af37';
+      bCtx.lineWidth = 3;
+      bCtx.beginPath();
+      bCtx.moveTo(0, 115); bCtx.lineTo(bCanvas.width, 115);
+      bCtx.moveTo(0, 245); bCtx.lineTo(bCanvas.width, 245);
+      bCtx.stroke();
+
+      bCtx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+      bCtx.beginPath();
+      bCtx.moveTo(probeX - 18, probeY + 12);
+      bCtx.lineTo(probeX + 18, probeY + 12);
+      bCtx.lineTo(beamTargetX + 65, 242);
+      bCtx.lineTo(beamTargetX - 65, 242);
+      bCtx.closePath();
+      bCtx.fill();
+
+      bCtx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+      bCtx.setLineDash([6, 6]);
+      bCtx.beginPath();
+      bCtx.moveTo(probeX, probeY + 12);
+      bCtx.lineTo(beamTargetX, beamTargetY);
+      bCtx.stroke();
+      bCtx.setLineDash([]);
+
+      bCtx.fillStyle = '#f7d774';
+      bCtx.font = 'bold 12px Tahoma, Arial';
+      bCtx.fillText('θ = 45°', (probeX + beamTargetX) / 2 + 12, (probeY + beamTargetY) / 2 - 4);
+
+      var beamAngleDown = Math.atan2(beamTargetY - probeY, beamTargetX - probeX);
+      for (var ti = 0; ti < txWaves.length; ti++) {
+        var twDraw = txWaves[ti];
+        var alphaTx = Math.max(0.2, 1 - twDraw.r / (beamDist + 70));
+        bCtx.strokeStyle = 'rgba(56, 189, 248, ' + alphaTx + ')';
+        bCtx.lineWidth = singlePulseMode ? 3.5 : 2.2;
+        bCtx.beginPath();
+        bCtx.arc(probeX, probeY + 12, twDraw.r, beamAngleDown - 0.24, beamAngleDown + 0.24);
+        bCtx.stroke();
+
+        if (singlePulseMode) {
+          var tipX = probeX + Math.cos(beamAngleDown) * twDraw.r;
+          var tipY = (probeY + 12) + Math.sin(beamAngleDown) * twDraw.r;
+          drawArrowHead(bCtx, probeX, probeY + 12, tipX, tipY, '#38bdf8');
+          bCtx.fillStyle = '#38bdf8';
+          bCtx.fillText('١. موجة مرسلة (f₀)', tipX - 115, tipY - 8);
+        }
+      }
+
+      for (var cIdx = 0; cIdx < cells.length; cIdx++) {
+        var c = cells[cIdx];
+        if (c.flash > 0) {
+          bCtx.strokeStyle = 'rgba(247, 215, 116, ' + (c.flash / 14) + ')';
+          bCtx.lineWidth = 3;
+          bCtx.beginPath();
+          bCtx.arc(c.x, c.y, 24 - c.flash * 0.4, 0, Math.PI * 2);
+          bCtx.stroke();
+        }
+        bCtx.fillStyle = c.flash > 0 ? '#f87171' : '#dc2626';
+        bCtx.beginPath();
+        bCtx.ellipse(c.x, c.y, 17, 10, 0, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.strokeStyle = c.flash > 0 ? '#fff2be' : '#fca5a5';
+        bCtx.lineWidth = c.flash > 0 ? 2.2 : 1.4;
+        bCtx.stroke();
+      }
+
+      var echoRgb = vBlood === 0 ? '247, 215, 116' : (dir === 'toward' ? '16, 185, 129' : '249, 115, 22');
+      var echoHex = vBlood === 0 ? '#f7d774' : (dir === 'toward' ? '#10b981' : '#f97316');
+
+      for (var ei = 0; ei < echoWaves.length; ei++) {
+        var ewDraw = echoWaves[ei];
+        var backAngle = Math.atan2((probeY + 12) - ewDraw.oy, probeX - ewDraw.ox);
+        var maxEchoR = Math.hypot(probeX - ewDraw.ox, ewDraw.oy - (probeY + 12));
+        var alphaEcho = Math.max(0.25, 1 - ewDraw.r / (maxEchoR + 60));
+
+        bCtx.strokeStyle = 'rgba(' + echoRgb + ', ' + alphaEcho + ')';
+        bCtx.lineWidth = singlePulseMode ? 3.8 : 2.6;
+        bCtx.beginPath();
+        bCtx.arc(ewDraw.ox, ewDraw.oy, ewDraw.r, backAngle - 0.28, backAngle + 0.28);
+        bCtx.stroke();
+
+        if (singlePulseMode) {
+          var eTipX = ewDraw.ox + Math.cos(backAngle) * ewDraw.r;
+          var eTipY = ewDraw.oy + Math.sin(backAngle) * ewDraw.r;
+          drawArrowHead(bCtx, ewDraw.ox, ewDraw.oy, eTipX, eTipY, echoHex);
+          bCtx.fillStyle = echoHex;
+          bCtx.fillText('٢. صدى مرتد (f_echo)', eTipX + 12, eTipY + 14);
+        }
+      }
+
+      bCtx.save();
+      bCtx.translate(probeX, probeY);
+      bCtx.rotate(-0.42);
+      bCtx.fillStyle = '#1e3a8a';
+      bCtx.strokeStyle = '#f7d774';
+      bCtx.lineWidth = 2.2;
+      bCtx.fillRect(-26, -22, 52, 34);
+      bCtx.strokeRect(-26, -22, 52, 34);
+
+      bCtx.fillStyle = probeFlash > 0 ? echoHex : '#38bdf8';
+      bCtx.fillRect(-24, 10, 48, 7);
+      bCtx.restore();
+
+      bCtx.fillStyle = '#f7d774';
+      bCtx.font = 'bold 13px Tahoma, Arial';
+      bCtx.fillText('المسبار (مرسل + مستقبل 5 MHz)', probeX - 95, probeY - 28);
+
+      if (probeFlash > 0) {
+        bCtx.fillStyle = echoHex;
+        bCtx.fillText('✔ تم استقبال الصدى المرتد!', probeX + 35, probeY + 18);
+      }
+
+      bCtx.fillStyle = '#fff';
+      bCtx.font = 'bold 13px Tahoma, Arial';
+      var flowMsg = vBlood === 0
+        ? '⚪ الدم متوقف (v = 0): الصدى المرتد يساوي التردد المُرسَل تمامًا (Δf = 0)'
+        : (dir === 'toward'
+          ? '🟢 تدفق الدم نحو المسبار ➔: موجات الصدى المرتدة تتقارب (f_echo > f₀)'
+          : '🟠 تدفق الدم مبتعدًا عن المسبار ⬅: موجات الصدى المرتدة تتباعد (f_echo < f₀)');
+      bCtx.fillText(flowMsg, 22, 282);
+    }
+
+    // ================= ٣. حاسبة دوبلر للصوت (حساب أي مجهول) =================
+    var prevUnknown = 'fp';
+
+    function updateCalculatorModeUI() {
+      var target = document.getElementById('selUnknown').value;
+
+      var config = [
+        { key: 'fp', inId: 'inFp', boxId: 'boxFp', lblId: 'lblCalcFp', baseText: "التردد الملاحظ / المسموع f' (Hz):" },
+        { key: 'fs', inId: 'inFs', boxId: 'boxFs', lblId: 'lblCalcFs', baseText: "تردد المصدر الأصلي f<sub>s</sub> (Hz):" },
+        { key: 'vs', inId: 'inVs', boxId: 'boxVs', lblId: 'lblCalcVs', baseText: "سرعة المصدر v<sub>s</sub> (m/s):" },
+        { key: 'vo', inId: 'inVo', boxId: 'boxVo', lblId: 'lblCalcVo', baseText: "سرعة المراقب v<sub>o</sub> (m/s):" },
+        { key: 'v',  inId: 'inV',  boxId: 'boxV',  lblId: 'lblCalcV',  baseText: "سرعة الصوت في الهواء v (m/s):" }
+      ];
+
+      config.forEach(function (item) {
+        var isTarget = (item.key === target);
+        var inp = document.getElementById(item.inId);
+        var box = document.getElementById(item.boxId);
+        var lbl = document.getElementById(item.lblId);
+
+        inp.disabled = isTarget;
+        if (isTarget) {
+          box.classList.add('is-target');
+          lbl.innerHTML = item.baseText + ' <span class="unknown-badge">مطلوب حسابه</span>';
+        } else {
+          box.classList.remove('is-target');
+          lbl.innerHTML = item.baseText;
+        }
+      });
+
+      var selS = document.getElementById('selS');
+      var optSAuto = document.getElementById('optSAuto');
+      if (target === 'vs') {
+        optSAuto.hidden = false;
+        if (prevUnknown !== 'vs') selS.value = 'auto';
+      } else {
+        optSAuto.hidden = true;
+        if (selS.value === 'auto') selS.value = 'toward';
+      }
+
+      var selO = document.getElementById('selO');
+      var optOAuto = document.getElementById('optOAuto');
+      if (target === 'vo') {
+        optOAuto.hidden = false;
+        if (prevUnknown !== 'vo') selO.value = 'auto';
+      } else {
+        optOAuto.hidden = true;
+        if (selO.value === 'auto') selO.value = 'still';
+      }
+
+      prevUnknown = target;
+      calcDoppler();
+    }
+
+    function calcDoppler() {
+      var target = document.getElementById('selUnknown').value;
+      var fp = Number(document.getElementById('inFp').value);
+      var fs = Number(document.getElementById('inFs').value);
+      var vs = Number(document.getElementById('inVs').value);
+      var vo = Number(document.getElementById('inVo').value);
+      var v  = Number(document.getElementById('inV').value);
+      var s  = document.getElementById('selS').value;
+      var o  = document.getElementById('selO').value;
+
+      var outTitle = document.getElementById('outTitle');
+      var outFreq  = document.getElementById('outFreq');
+      var outLaw   = document.getElementById('outLaw');
+      var outSteps = document.getElementById('outSteps');
+      var outNote  = document.getElementById('outNote');
+
+      outFreq.style.color = 'var(--gold-bright)';
+      outNote.style.color = 'var(--text-muted)';
+
+      if (s === 'still' && target !== 'vs') vs = 0;
+      if (o === 'still' && target !== 'vo') vo = 0;
+
+      if (target === 'fp') {
+        outTitle.textContent = "التردد الملاحظ الذي يسمعه المراقب (f')";
+        if (v <= 0 || fs <= 0 || vs < 0 || vo < 0) {
+          outFreq.textContent = 'بيانات غير صالحة';
+          outLaw.textContent = '';
+          outSteps.textContent = '';
+          outNote.textContent = 'يرجى إدخال قيم موجبة للتردد وسرعة الصوت.';
+          return;
+        }
+        var num1 = (o === 'toward') ? (v + vo) : (v - vo);
+        var den1 = (s === 'toward') ? (v - vs) : (v + vs);
+        if (den1 <= 0 || num1 < 0) {
+          outFreq.textContent = 'غير معرّف (تجاوز سرعة الصوت)';
+          outLaw.textContent = "f' = f_s × (v ± v_o) / (v ∓ v_s)";
+          outSteps.textContent = '';
+          outNote.textContent = 'يجب أن تكون سرعة المصدر وسرعة المراقب أقل من سرعة الصوت.';
+          return;
+        }
+        var resFp = fs * (num1 / den1);
+        document.getElementById('inFp').value = resFp.toFixed(2);
+        outFreq.textContent = resFp.toFixed(2) + ' Hz';
+        outLaw.textContent = "f' = f_s × (v ± v_o) / (v ∓ v_s)";
+        outSteps.textContent = "f' = " + fs + " × (" + num1.toFixed(2) + " / " + den1.toFixed(2) + ") = " + resFp.toFixed(2) + " Hz";
+        outNote.textContent =
+          resFp > fs ? 'التردد الملاحظ أعلى من تردد المصدر (درجة نغمة أعلى).' :
+          resFp < fs ? 'التردد الملاحظ أقل من تردد المصدر (درجة نغمة أخفض).' :
+          'لا توجد حركة نسبية؛ التردد الملاحظ يساوي تردد المصدر.';
+      }
+
+      else if (target === 'fs') {
+        outTitle.textContent = 'التردد الأصلي للمصدر (f_s)';
+        if (v <= 0 || fp <= 0 || vs < 0 || vo < 0) {
+          outFreq.textContent = 'بيانات غير صالحة';
+          outLaw.textContent = '';
+          outSteps.textContent = '';
+          outNote.textContent = 'يرجى إدخال قيم موجبة للتردد وسرعة الصوت.';
+          return;
+        }
+        var num2 = (o === 'toward') ? (v + vo) : (v - vo);
+        var den2 = (s === 'toward') ? (v - vs) : (v + vs);
+        if (den2 <= 0 || num2 <= 0) {
+          outFreq.textContent = 'غير معرّف';
+          outLaw.textContent = "f_s = f' × (v ∓ v_s) / (v ± v_o)";
+          outSteps.textContent = '';
+          outNote.textContent = 'تأكد أن السرعات أقل من سرعة الصوت.';
+          return;
+        }
+        var resFs = fp * (den2 / num2);
+        document.getElementById('inFs').value = resFs.toFixed(2);
+        outFreq.textContent = resFs.toFixed(2) + ' Hz';
+        outLaw.textContent = "f_s = f' × (v ∓ v_s) / (v ± v_o)";
+        outSteps.textContent = "f_s = " + fp + " × (" + den2.toFixed(2) + " / " + num2.toFixed(2) + ") = " + resFs.toFixed(2) + " Hz";
+        outNote.textContent = 'تم حساب التردد الحقيقي الصادر من المصدر قبل حدوث إزاحة دوبلر.';
+      }
+
+      else if (target === 'vs') {
+        outTitle.textContent = 'سرعة المصدر (v_s)';
+        if (v <= 0 || fp <= 0 || fs <= 0 || vo < 0) {
+          outFreq.textContent = 'بيانات غير صالحة';
+          outLaw.textContent = '';
+          outSteps.textContent = '';
+          outNote.textContent = 'يرجى إدخال قيم موجبة للترددات وسرعة الصوت.';
+          return;
+        }
+        var num3 = (o === 'toward') ? (v + vo) : (v - vo);
+        if (num3 <= 0) {
+          outFreq.textContent = 'بيانات غير صالحة';
+          outNote.textContent = 'يجب أن تكون سرعة ابتعاد المراقب أقل من سرعة الصوت.';
+          return;
+        }
+        var den3 = num3 * (fs / fp);
+        var resVs = 0;
+
+        if (s === 'auto') {
+          if (Math.abs(v - den3) < 1e-6) {
+            resVs = 0;
+            document.getElementById('inVs').value = '0.00';
+            outFreq.textContent = '0.00 m/s';
+            outLaw.textContent = "v_s = | v - (v ± v_o) × (f_s / f') |";
+            outSteps.textContent = "v_s = | " + v + " - " + den3.toFixed(2) + " | = 0.00 m/s";
+            outNote.textContent = 'المصدر ساكن (v_s = 0) لأن التردد الملاحظ يساوي المتوقع دون حركة المصدر.';
+          } else if (den3 < v) {
+            resVs = v - den3;
+            document.getElementById('inVs').value = resVs.toFixed(2);
+            outFreq.textContent = resVs.toFixed(2) + ' m/s';
+            outLaw.textContent = "v_s = v - (v ± v_o) × (f_s / f')";
+            outSteps.textContent = "v_s = " + v + " - (" + num3.toFixed(2) + " × " + fs + " / " + fp + ") = " + resVs.toFixed(2) + " m/s";
+            outNote.textContent = '🟢 الاتجاه المستنتج: المصدر يقترب من المراقب بسرعة ' + resVs.toFixed(2) + ' m/s.';
+            outNote.style.color = '#10b981';
+          } else {
+            resVs = den3 - v;
+            document.getElementById('inVs').value = resVs.toFixed(2);
+            outFreq.textContent = resVs.toFixed(2) + ' m/s';
+            outLaw.textContent = "v_s = (v ± v_o) × (f_s / f') - v";
+            outSteps.textContent = "v_s = (" + num3.toFixed(2) + " × " + fs + " / " + fp + ") - " + v + " = " + resVs.toFixed(2) + " m/s";
+            outNote.textContent = '🔴 الاتجاه المستنتج: المصدر يبتعد عن المراقب بسرعة ' + resVs.toFixed(2) + ' m/s.';
+            outNote.style.color = '#ef4444';
+          }
+        } else if (s === 'toward') {
+          resVs = v - den3;
+          document.getElementById('inVs').value = Math.max(0, resVs).toFixed(2);
+          outLaw.textContent = "v_s = v - (v ± v_o) × (f_s / f')";
+          outSteps.textContent = "v_s = " + v + " - (" + num3.toFixed(2) + " × " + fs + " / " + fp + ") = " + resVs.toFixed(2) + " m/s";
+          if (resVs < 0) {
+            outFreq.textContent = resVs.toFixed(2) + ' m/s (اتجاه معاكس)';
+            outFreq.style.color = '#ef4444';
+            outNote.textContent = '⚠ الإشارة السالبة تعني أن المصدر يبتعد عن المراقب وليس يقترب (مقدار سرعته = ' + Math.abs(resVs).toFixed(2) + ' m/s مبتعدًا).';
+            outNote.style.color = '#f7d774';
+          } else {
+            outFreq.textContent = resVs.toFixed(2) + ' m/s';
+            outNote.textContent = 'المصدر يقترب من المراقب بسرعة ' + resVs.toFixed(2) + ' m/s.';
+          }
+        } else if (s === 'away') {
+          resVs = den3 - v;
+          document.getElementById('inVs').value = Math.max(0, resVs).toFixed(2);
+          outLaw.textContent = "v_s = (v ± v_o) × (f_s / f') - v";
+          outSteps.textContent = "v_s = (" + num3.toFixed(2) + " × " + fs + " / " + fp + ") - " + v + " = " + resVs.toFixed(2) + " m/s";
+          if (resVs < 0) {
+            outFreq.textContent = resVs.toFixed(2) + ' m/s (اتجاه معاكس)';
+            outFreq.style.color = '#ef4444';
+            outNote.textContent = '⚠ الإشارة السالبة تعني أن المصدر يقترب من المراقب وليس يبتعد (مقدار سرعته = ' + Math.abs(resVs).toFixed(2) + ' m/s مقتربًا).';
+            outNote.style.color = '#f7d774';
+          } else {
+            outFreq.textContent = resVs.toFixed(2) + ' m/s';
+            outNote.textContent = 'المصدر يبتعد عن المراقب بسرعة ' + resVs.toFixed(2) + ' m/s.';
+          }
+        } else {
+          document.getElementById('inVs').value = '0.00';
+          outFreq.textContent = '0.00 m/s';
+          outLaw.textContent = 'v_s = 0';
+          outSteps.textContent = '';
+          outNote.textContent = 'لقد اخترت أن المصدر ساكن (v_s = 0). غيّر اتجاه حركة المصدر لحساب سرعته.';
+        }
+      }
+
+      else if (target === 'vo') {
+        outTitle.textContent = 'سرعة المراقب (v_o)';
+        if (v <= 0 || fp <= 0 || fs <= 0 || vs < 0) {
+          outFreq.textContent = 'بيانات غير صالحة';
+          outLaw.textContent = '';
+          outSteps.textContent = '';
+          outNote.textContent = 'يرجى إدخال قيم موجبة للترددات وسرعة الصوت.';
+          return;
+        }
+        var den4 = (s === 'toward') ? (v - vs) : (v + vs);
+        if (den4 <= 0) {
+          outFreq.textContent = 'بيانات غير صالحة';
+          outNote.textContent = 'يجب أن تكون سرعة اقتراب المصدر أقل من سرعة الصوت.';
+          return;
+        }
+        var num4 = den4 * (fp / fs);
+        var resVo = 0;
+
+        if (o === 'auto') {
+          if (Math.abs(num4 - v) < 1e-6) {
+            resVo = 0;
+            document.getElementById('inVo').value = '0.00';
+            outFreq.textContent = '0.00 m/s';
+            outLaw.textContent = "v_o = | (v ∓ v_s) × (f' / f_s) - v |";
+            outSteps.textContent = "v_o = | " + num4.toFixed(2) + " - " + v + " | = 0.00 m/s";
+            outNote.textContent = 'المراقب ساكن (v_o = 0).';
+          } else if (num4 > v) {
+            resVo = num4 - v;
+            document.getElementById('inVo').value = resVo.toFixed(2);
+            outFreq.textContent = resVo.toFixed(2) + ' m/s';
+            outLaw.textContent = "v_o = (v ∓ v_s) × (f' / f_s) - v";
+            outSteps.textContent = "v_o = (" + den4.toFixed(2) + " × " + fp + " / " + fs + ") - " + v + " = " + resVo.toFixed(2) + " m/s";
+            outNote.textContent = '🟢 الاتجاه المستنتج: المراقب يقترب من المصدر بسرعة ' + resVo.toFixed(2) + ' m/s.';
+            outNote.style.color = '#10b981';
+          } else {
+            resVo = v - num4;
+            document.getElementById('inVo').value = resVo.toFixed(2);
+            outFreq.textContent = resVo.toFixed(2) + ' m/s';
+            outLaw.textContent = "v_o = v - (v ∓ v_s) × (f' / f_s)";
+            outSteps.textContent = "v_o = " + v + " - (" + den4.toFixed(2) + " × " + fp + " / " + fs + ") = " + resVo.toFixed(2) + " m/s";
+            outNote.textContent = '🔴 الاتجاه المستنتج: المراقب يبتعد عن المصدر بسرعة ' + resVo.toFixed(2) + ' m/s.';
+            outNote.style.color = '#ef4444';
+          }
+        } else if (o === 'toward') {
+          resVo = num4 - v;
+          document.getElementById('inVo').value = Math.max(0, resVo).toFixed(2);
+          outLaw.textContent = "v_o = (v ∓ v_s) × (f' / f_s) - v";
+          outSteps.textContent = "v_o = (" + den4.toFixed(2) + " × " + fp + " / " + fs + ") - " + v + " = " + resVo.toFixed(2) + " m/s";
+          if (resVo < 0) {
+            outFreq.textContent = resVo.toFixed(2) + ' m/s (اتجاه معاكس)';
+            outFreq.style.color = '#ef4444';
+            outNote.textContent = '⚠ الإشارة السالبة تعني أن المراقب يبتعد عن المصدر وليس يقترب (مقدار سرعته = ' + Math.abs(resVo).toFixed(2) + ' m/s مبتعدًا).';
+            outNote.style.color = '#f7d774';
+          } else {
+            outFreq.textContent = resVo.toFixed(2) + ' m/s';
+            outNote.textContent = 'المراقب يقترب من المصدر بسرعة ' + resVo.toFixed(2) + ' m/s.';
+          }
+        } else if (o === 'away') {
+          resVo = v - num4;
+          document.getElementById('inVo').value = Math.max(0, resVo).toFixed(2);
+          outLaw.textContent = "v_o = v - (v ∓ v_s) × (f' / f_s)";
+          outSteps.textContent = "v_o = " + v + " - (" + den4.toFixed(2) + " × " + fp + " / " + fs + ") = " + resVo.toFixed(2) + " m/s";
+          if (resVo < 0) {
+            outFreq.textContent = resVo.toFixed(2) + ' m/s (اتجاه معاكس)';
+            outFreq.style.color = '#ef4444';
+            outNote.textContent = '⚠ الإشارة السالبة تعني أن المراقب يقترب من المصدر وليس يبتعد (مقدار سرعته = ' + Math.abs(resVo).toFixed(2) + ' m/s مقتربًا).';
+            outNote.style.color = '#f7d774';
+          } else {
+            outFreq.textContent = resVo.toFixed(2) + ' m/s';
+            outNote.textContent = 'المراقب يبتعد عن المصدر بسرعة ' + resVo.toFixed(2) + ' m/s.';
+          }
+        } else {
+          document.getElementById('inVo').value = '0.00';
+          outFreq.textContent = '0.00 m/s';
+          outLaw.textContent = 'v_o = 0';
+          outSteps.textContent = '';
+          outNote.textContent = 'لقد اخترت أن المراقب ساكن (v_o = 0). غيّر اتجاه حركة المراقب لحساب سرعته.';
+        }
+      }
+
+      else if (target === 'v') {
+        outTitle.textContent = 'سرعة الصوت في الوسط (v)';
+        if (fp <= 0 || fs <= 0 || vs < 0 || vo < 0) {
+          outFreq.textContent = 'بيانات غير صالحة';
+          outLaw.textContent = '';
+          outSteps.textContent = '';
+          outNote.textContent = 'يرجى إدخال قيم موجبة للترددات.';
+          return;
+        }
+        if (Math.abs(fp - fs) < 1e-6) {
+          outFreq.textContent = 'غير محدد (f\' = f_s)';
+          outLaw.textContent = "v = (f_s·(±v_o) + f'·(±v_s)) / (f' - f_s)";
+          outSteps.textContent = '';
+          outNote.textContent = 'عند تساوي التردد الملاحظ مع تردد المصدر لا توجد إزاحة دوبلر، فلا يمكن حساب سرعة الصوت من التردد وحده.';
+          return;
+        }
+        var so = (o === 'toward') ? 1 : (o === 'away' ? -1 : 0);
+        var ss = (s === 'toward') ? 1 : (s === 'away' ? -1 : 0);
+        var topV = fs * (so * vo) + fp * (ss * vs);
+        var botV = fp - fs;
+        var resV = topV / botV;
+
+        outLaw.textContent = "v = [ f_s·(±v_o) + f'·(±v_s) ] / (f' - f_s)";
+        outSteps.textContent = "v = (" + topV.toFixed(2) + ") / (" + botV.toFixed(2) + ") = " + resV.toFixed(2) + " m/s";
+
+        if (resV <= 0) {
+          outFreq.textContent = resV.toFixed(2) + ' m/s (قيمة غير فيزيائية)';
+          outFreq.style.color = '#ef4444';
+          outNote.textContent = '⚠ اتجاه الحركة المدخل يتعارض مع العلاقة بين التردد الملاحظ وتردد المصدر.';
+          outNote.style.color = '#f7d774';
+        } else {
+          document.getElementById('inV').value = resV.toFixed(2);
+          outFreq.textContent = resV.toFixed(2) + ' m/s';
+          outNote.textContent = 'سرعة انتشار الموجة الصوتية في هذا الوسط تساوي ' + resV.toFixed(2) + ' m/s.';
+        }
+      }
+    }
+
+    function loadExample(unknownKey, fp, fs, vs, sDir, vo, oDir, vVal) {
+      document.getElementById('selUnknown').value = unknownKey;
+      document.getElementById('inFp').value = fp;
+      document.getElementById('inFs').value = fs;
+      document.getElementById('inVs').value = vs;
+      document.getElementById('selS').value = sDir;
+      document.getElementById('inVo').value = vo;
+      document.getElementById('selO').value = oDir;
+      document.getElementById('inV').value = vVal;
+      prevUnknown = unknownKey;
+      updateCalculatorModeUI();
+    }
+
+    document.getElementById('ex1').addEventListener('click', function () {
+      loadExample('fp', 765, 720, 20, 'toward', 0, 'still', 340);
+    });
+    document.getElementById('ex2').addEventListener('click', function () {
+      loadExample('fs', 680, 720, 20, 'away', 0, 'still', 340);
+    });
+    document.getElementById('ex3').addEventListener('click', function () {
+      loadExample('vs', 765, 720, 20, 'auto', 0, 'still', 340);
+    });
+    document.getElementById('ex4').addEventListener('click', function () {
+      loadExample('vo', 770, 660, 34, 'toward', 17, 'auto', 340);
+    });
+
+    document.getElementById('selUnknown').addEventListener('change', updateCalculatorModeUI);
+    ['inFp', 'inFs', 'inVs', 'inVo', 'inV'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', calcDoppler);
+    });
+    ['selS', 'selO'].forEach(function (id) {
+      document.getElementById(id).addEventListener('change', calcDoppler);
+    });
+    updateCalculatorModeUI();
+
+    // ================= ٤. إزاحة دوبلر للضوء وحركة المجرات =================
+    var lightPanel = document.getElementById('tab-light');
+    var galCanvas = document.getElementById('galaxyCanvas');
+    var galCtx = galCanvas.getContext('2d');
+    var galX = 520;
+    var galY = 132;
+    var galWaves = [
+      { x: 520, r: 45 },
+      { x: 520, r: 95 },
+      { x: 520, r: 145 }
+    ];
+    var galTick = 0;
+
+    var hLines = [410, 434, 486, 656];
+    function drawSpec(id, delta) {
+      var el = document.getElementById(id);
+      el.innerHTML = '';
+      hLines.forEach(function (w) {
+        var pct = ((w + delta - 380) / (740 - 380)) * 100;
+        var d = document.createElement('div');
+        d.className = 'spec-line';
+        d.style.right = Math.min(99, Math.max(1, pct)) + '%';
+        el.appendChild(d);
+      });
+    }
+
+    function updateGalaxyData() {
+      var vk = Number(document.getElementById('rngGal').value);
+      var vMeters = vk * 1000;
+      var cLight = 3e8;
+      var frac = vMeters / cLight;
+      var dl = frac * 656;
+      var lambdaObs = 656 + dl;
+
+      document.getElementById('lblGalV').textContent = Math.abs(vk).toLocaleString();
+      var st = document.getElementById('lblGalState');
+      var expEl = document.getElementById('liveLightExplain');
+
+      if (vk > 0) {
+        st.textContent = 'تبتعد عن الأرض (أحمر جهتنا / أزرق في الجهة الأخرى)';
+        st.style.color = '#ef4444';
+        expEl.textContent = '🔴 تبتعد عن الأرض: تتمدد الموجات في جهة الأرض (انزياح نحو الأحمر: λ\' > λ) بينما تنضغط أمام حركتها في الجهة الأخرى (انزياح نحو الأزرق).';
+        expEl.style.color = '#ef4444';
+      } else if (vk < 0) {
+        st.textContent = 'تقترب من الأرض (أزرق جهتنا / أحمر في الجهة الأخرى)';
+        st.style.color = '#38bdf8';
+        expEl.textContent = '🔵 تقترب من الأرض: تنضغط الموجات في جهة الأرض (انزياح نحو الأزرق: λ\' < λ) بينما تتمدد خلفها في الجهة الأخرى (انزياح نحو الأحمر).';
+        expEl.style.color = '#38bdf8';
+      } else {
+        st.textContent = 'مجرة ساكنة';
+        st.style.color = '#f7d774';
+        expEl.textContent = '⚪ المجرة ساكنة (v = 0): تتساوى المسافات بين قمم الموجات في جميع الاتجاهات دون انزياح.';
+        expEl.style.color = '#f7d774';
+      }
+
+      var signStr = frac > 0 ? '+' : '';
+      document.getElementById('stFrac').textContent = signStr + frac.toFixed(4);
+      document.getElementById('stDeltaL').textContent = (dl > 0 ? '+' : '') + dl.toFixed(1) + ' nm';
+      document.getElementById('stHa').textContent = lambdaObs.toFixed(1) + ' nm';
+
+      var vScientific = vk === 0 ? '0' : (vMeters / 1e7).toFixed(2) + ' × 10⁷';
+      document.getElementById('liveLightFormula').textContent =
+        'Δλ / 656 = (' + vScientific + ') / (3.00 × 10⁸) = ' + signStr + frac.toFixed(4) +
+        '  ⇒  Δλ = ' + (dl > 0 ? '+' : '') + dl.toFixed(1) + ' nm  ⇒  λ\' = ' + lambdaObs.toFixed(1) + ' nm';
+
+      drawSpec('specObs', dl);
+    }
+
+    function stepGalaxy() {
+      if (document.hidden || !lightPanel || !lightPanel.classList.contains('active')) return;
+
+      var vk = Number(document.getElementById('rngGal').value);
+      var earthX = 110;
+      var earthY = galY;
+      var cWaveSpeed = 3.0;
+      var galVelPx = (vk / 30000) * 1.65;
+
+      galTick++;
+      galX += galVelPx;
+
+      if (vk > 0 && galX > galCanvas.width - 155) {
+        galX = 360;
+        galWaves = [];
+      } else if (vk < 0 && galX < earthX + 145) {
+        galX = galCanvas.width - 175;
+        galWaves = [];
+      }
+
+      if (galTick % 16 === 0) {
+        galWaves.push({ x: galX, r: 0 });
+      }
+
+      for (var i = 0; i < galWaves.length; i++) {
+        galWaves[i].r += cWaveSpeed;
+      }
+      galWaves = galWaves.filter(function (w) { return w.r < galCanvas.width; });
+
+      galCtx.clearRect(0, 0, galCanvas.width, galCanvas.height);
+
+      galCtx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      for (var s = 0; s < 28; s++) {
+        var sx = (s * 137) % galCanvas.width;
+        var sy = (s * 73) % galCanvas.height;
+        galCtx.fillRect(sx, sy, 2, 2);
+      }
+
+      galCtx.strokeStyle = 'rgba(212, 175, 55, 0.32)';
+      galCtx.setLineDash([8, 8]);
+      galCtx.beginPath();
+      galCtx.moveTo(earthX, earthY);
+      galCtx.lineTo(galX, galY);
+      galCtx.stroke();
+      galCtx.setLineDash([]);
+
+      for (var j = 0; j < galWaves.length; j++) {
+        var w = galWaves[j];
+        var alpha = Math.max(0.10, 1 - w.r / 760);
+
+        if (vk === 0 || w.r < 2) {
+          galCtx.strokeStyle = 'rgba(247, 215, 116, ' + alpha + ')';
+        } else {
+          var waveGrad = galCtx.createLinearGradient(w.x - w.r, galY, w.x + w.r, galY);
+          if (vk < 0) {
+            waveGrad.addColorStop(0.0, 'rgba(56, 189, 248, ' + alpha + ')');
+            waveGrad.addColorStop(0.5, 'rgba(247, 215, 116, ' + alpha + ')');
+            waveGrad.addColorStop(1.0, 'rgba(239, 68, 68, ' + alpha + ')');
+          } else {
+            waveGrad.addColorStop(0.0, 'rgba(239, 68, 68, ' + alpha + ')');
+            waveGrad.addColorStop(0.5, 'rgba(247, 215, 116, ' + alpha + ')');
+            waveGrad.addColorStop(1.0, 'rgba(56, 189, 248, ' + alpha + ')');
+          }
+          galCtx.strokeStyle = waveGrad;
+        }
+
+        galCtx.lineWidth = 2.3;
+        galCtx.beginPath();
+        galCtx.arc(w.x, galY, w.r, 0, Math.PI * 2);
+        galCtx.stroke();
+      }
+
+      galCtx.fillStyle = '#0284c7';
+      galCtx.beginPath();
+      galCtx.arc(earthX, earthY, 20, 0, Math.PI * 2);
+      galCtx.fill();
+      galCtx.strokeStyle = '#38bdf8';
+      galCtx.lineWidth = 2.5;
+      galCtx.stroke();
+      galCtx.fillStyle = '#10b981';
+      galCtx.beginPath();
+      galCtx.arc(earthX - 5, earthY - 4, 7, 0, Math.PI * 2);
+      galCtx.fill();
+      galCtx.fillStyle = '#fff';
+      galCtx.font = 'bold 12px Tahoma, Arial';
+      galCtx.fillText('🌍 الأرض (المرصد)', earthX - 46, earthY + 38);
+
+      galCtx.save();
+      galCtx.translate(galX, galY);
+      galCtx.rotate(galTick * 0.025);
+      var grad = galCtx.createRadialGradient(0, 0, 3, 0, 0, 34);
+      grad.addColorStop(0, '#fff2be');
+      grad.addColorStop(0.45, vk > 0 ? '#ef4444' : (vk < 0 ? '#38bdf8' : '#d4af37'));
+      grad.addColorStop(1, 'rgba(4, 11, 24, 0)');
+      galCtx.fillStyle = grad;
+      galCtx.beginPath();
+      galCtx.arc(0, 0, 34, 0, Math.PI * 2);
+      galCtx.fill();
+
+      galCtx.strokeStyle = '#fff2be';
+      galCtx.lineWidth = 2;
+      for (var arm = 0; arm < 2; arm++) {
+        galCtx.beginPath();
+        for (var t = 0; t < 18; t++) {
+          var ang = arm * Math.PI + t * 0.28;
+          var rad = t * 1.55;
+          var px = Math.cos(ang) * rad;
+          var py = Math.sin(ang) * rad * 0.65;
+          if (t === 0) galCtx.moveTo(px, py);
+          else galCtx.lineTo(px, py);
+        }
+        galCtx.stroke();
+      }
+      galCtx.restore();
+
+      galCtx.fillStyle = '#f7d774';
+      galCtx.font = 'bold 13px Tahoma, Arial';
+      galCtx.fillText('🌌 المجرة (v = ' + Math.abs(vk).toLocaleString() + ' km/s)', galX - 75, galY - 44);
+
+      if (vk !== 0) {
+        var arrowDir = vk > 0 ? 1 : -1;
+        var arrowColor = vk > 0 ? '#ef4444' : '#38bdf8';
+        var startX = galX + arrowDir * 42;
+        var endX = galX + arrowDir * 95;
+        galCtx.strokeStyle = arrowColor;
+        galCtx.fillStyle = arrowColor;
+        galCtx.lineWidth = 3;
+        galCtx.beginPath();
+        galCtx.moveTo(startX, galY);
+        galCtx.lineTo(endX, galY);
+        galCtx.stroke();
+
+        galCtx.beginPath();
+        galCtx.moveTo(endX, galY);
+        galCtx.lineTo(endX - arrowDir * 10, galY - 6);
+        galCtx.lineTo(endX - arrowDir * 10, galY + 6);
+        galCtx.closePath();
+        galCtx.fill();
+
+        galCtx.fillText(vk > 0 ? 'تبتعد عن الأرض ➔' : '⬅ تقترب من الأرض', galX - 48, galY + 52);
+
+        galCtx.font = 'bold 12px Tahoma, Arial';
+        if (vk < 0) {
+          galCtx.fillStyle = '#38bdf8';
+          galCtx.fillText('⬅ انضغاط (أزرق جهة الأرض)', 185, 32);
+          galCtx.fillStyle = '#ef4444';
+          galCtx.fillText('تمدد (أحمر الجهة الأخرى) ➔', galCanvas.width - 215, 238);
+        } else {
+          galCtx.fillStyle = '#ef4444';
+          galCtx.fillText('⬅ تمدد (أحمر جهة الأرض)', 185, 32);
+          galCtx.fillStyle = '#38bdf8';
+          galCtx.fillText('انضغاط (أزرق الجهة الأخرى) ➔', galCanvas.width - 220, 238);
+        }
+      } else {
+        galCtx.fillStyle = '#f7d774';
+        galCtx.fillText('مجرة ساكنة (v = 0)', galX - 48, galY + 52);
+      }
+
+      galCtx.fillStyle = 'rgba(4, 12, 27, 0.85)';
+      galCtx.strokeStyle = 'rgba(212, 175, 55, 0.75)';
+      galCtx.lineWidth = 1.5;
+      galCtx.fillRect(galCanvas.width - 285, 14, 270, 56);
+      galCtx.strokeRect(galCanvas.width - 285, 14, 270, 56);
+      galCtx.fillStyle = '#f7d774';
+      galCtx.font = 'bold 12px Courier New, monospace';
+      var fracVal = ((vk * 1000) / 3e8);
+      var lObsVal = 656 * (1 + fracVal);
+      galCtx.fillText('Δλ / λ ≈ v / c = ' + (fracVal > 0 ? '+' : '') + fracVal.toFixed(4), galCanvas.width - 273, 35);
+      galCtx.fillStyle = vk > 0 ? '#ef4444' : (vk < 0 ? '#38bdf8' : '#fff');
+      galCtx.fillText('λ₀ = 656 nm  →  λ\' = ' + lObsVal.toFixed(1) + ' nm', galCanvas.width - 273, 57);
+    }
+
+    document.getElementById('rngGal').addEventListener('input', updateGalaxyData);
+    document.getElementById('btnGalRecede').addEventListener('click', function () {
+      document.getElementById('rngGal').value = 18000;
+      galX = 430;
+      galWaves = [];
+      updateGalaxyData();
+    });
+    document.getElementById('btnGalStop').addEventListener('click', function () {
+      document.getElementById('rngGal').value = 0;
+      updateGalaxyData();
+    });
+    document.getElementById('btnGalApproach').addEventListener('click', function () {
+      document.getElementById('rngGal').value = -18000;
+      galX = galCanvas.width - 230;
+      galWaves = [];
+      updateGalaxyData();
+    });
+
+    drawSpec('specRef', 0);
+    updateGalaxyData();
+
+    setInterval(function () {
+      stepSimulation();
+      stepBlood();
+      stepGalaxy();
+    }, 24);
+
+    // ================= ٥. الاختبار التفاعلي =================
+    var questions = [
+      { q: "١. بينما تقترب سيارة إسعاف بسرعة ثابتة مباشرة نحو مراقب، كيف تكون درجة النغمة الملاحظة؟", opts: ["ترتفع باستمرار كلما اقتربت السيارة.", "أعلى من النغمة الأصلية وتبقى ثابتة تقريبًا خلال الاقتراب.", "مساوية تمامًا للنغمة الصادرة."], ans: 1, exp: "في الحركة المباشرة بسرعة ثابتة نحو المستمع، يبقى التردد الملاحظ أعلى وثابتًا تقريبًا طوال مرحلة الاقتراب." },
+      { q: "٢. عند حركة مصدر صوتي في هواء ساكن، ما الكمية التي لا تتغير؟", opts: ["سرعة الصوت في الهواء.", "الطول الموجي أمام المصدر.", "التردد الذي يسمعه المراقب."], ans: 0, exp: "تتحدد سرعة الصوت بخصائص الهواء فقط، ولا تتغير بحركة المصدر." },
+      { q: "٣. أمام مصدر صوتي متحرك تكون صدور الموجات المتتالية:", opts: ["أكثر تباعدًا ويكون الطول الموجي أطول.", "أكثر تقاربًا ويكون الطول الموجي أقصر.", "متساوية البعد كما لو كان المصدر ساكنًا."], ans: 1, exp: "أمام المصدر المتحرك تتقارب صدور الموجات فيكون الطول الموجي أقصر والتردد الملاحظ أعلى." },
+      { q: "٤. إذا كان المصدر ساكنًا وتحرك المراقب مبتعدًا عنه، فإن المراقب:", opts: ["يلتقي بالأسطح الموجية بصورة أقل تكرارًا فيكون التردد أقل.", "يتغير الطول الموجي للموجات في الهواء.", "يسمع ترددًا أعلى من تردد المصدر."], ans: 0, exp: "عند ابتعاد المراقب عن مصدر ساكن لا يتغير الطول الموجي في الهواء، لكن المراقب يلتقي بالأسطح الموجية بمعدل أقل." },
+      { q: "٥. يقترب قطار بسرعة 20 m/s من مراقب ساكن ويُصدر بوقًا تردده 720 Hz (سرعة الصوت 340 m/s). ما التردد المسموع؟", opts: ["680 Hz", "720 Hz", "765 Hz"], ans: 2, exp: "f' = 720 × (340 / (340 - 20)) = 720 × (340 / 320) = 765 Hz." },
+      { q: "٦. في المسألة السابقة (قطار سرعته 20 m/s وبوقه 720 Hz)، ما التردد المسموع بعد أن يمر القطار ويبتعد؟", opts: ["680 Hz", "765 Hz", "700 Hz"], ans: 0, exp: "f' = 720 × (340 / (340 + 20)) = 720 × (340 / 360) = 680 Hz." },
+      { q: "٧. تنزاح الخطوط الطيفية لمجرة بعيدة نحو أطوال موجية أطول؛ يُسمى هذا:", opts: ["إزاحة نحو الأزرق ويدل على اقتراب المجرة.", "إزاحة نحو الأحمر ويدل على ابتعاد المجرة.", "ثبات الطول الموجي."], ans: 1, exp: "الابتعاد يزيد الطول الموجي المرصود فتُزاح الخطوط نحو الطرف الأحمر من الطيف (إزاحة نحو الأحمر)." },
+      { q: "٨. ينزاح خط هيدروجين في طيف مجرة بمقدار Δλ/λ = 0.0030 نحو أطوال موجية أطول. ما سرعة المجرة؟ (c = 3.00 × 10⁸ m/s)", opts: ["9.0 × 10⁵ m/s", "1.0 × 10¹¹ m/s", "3.0 × 10⁵ m/s"], ans: 0, exp: "v ≈ (Δλ/λ) × c = 0.0030 × 3.00 × 10⁸ = 9.0 × 10⁵ m/s." },
+      { q: "٩. في قياس دوبلر بالموجات فوق الصوتية لتدفق الدم نحو المسبار، لماذا تحدث إزاحة دوبلر مرتين؟", opts: ["مرة عند إرسال الموجة ومرة عند انكسارها.", "مرة عندما تتلقى خلية الدم المتحركة الموجة كمراقب، ومرة عندما تشتتها عائدة كمصدر متحرك.", "بسبب تغير سرعة الموجات في الجلد."], ans: 1, exp: "تعمل خلية الدم كمراقب متحرك أولًا عند استقبال الموجة، ثم كمصدر متحرك ثانيًا عند تشتيتها نحو المسبار." },
+      { q: "١٠. يُعدّ الانتشار الواسع لإزاحة الأحمر في أطياف المجرات البعيدة دليلًا على:", opts: ["انكماش الكون.", "تمدد الكون.", "ثبات مواقع المجرات."], ans: 1, exp: "إزاحة الأحمر الواسعة للمجرات البعيدة تدل على تباعدها المستمر، وهو دليل على تمدد الكون." }
+    ];
+
+    var qContainer = document.getElementById('quizContainer');
+    questions.forEach(function (item, idx) {
+      var div = document.createElement('div');
+      div.className = 'quiz-q';
+      var optsHtml = item.opts.map(function (opt, oi) {
+        return '<label class="quiz-opt"><input type="radio" name="qq' + idx + '" value="' + oi + '"> ' + opt + '</label>';
+      }).join('');
+      div.innerHTML = '<p><strong>' + item.q + '</strong></p>' + optsHtml + '<div id="qfb' + idx + '" style="font-weight:bold; margin-top:0.4rem;"></div>';
+      qContainer.appendChild(div);
+    });
+
+    document.getElementById('btnGradeQuiz').addEventListener('click', function () {
+      var score = 0;
+      questions.forEach(function (item, idx) {
+        var sel = document.querySelector('input[name="qq' + idx + '"]:checked');
+        var fb = document.getElementById('qfb' + idx);
+        if (!sel) {
+          fb.textContent = '⚠ يرجى اختيار إجابة.';
+          fb.style.color = '#f7d774';
+        } else if (Number(sel.value) === item.ans) {
+          score++;
+          fb.textContent = '✅ أحسنت! ' + item.exp;
+          fb.style.color = '#10b981';
+        } else {
+          fb.textContent = '❌ إجابة غير صحيحة. ' + item.exp;
+          fb.style.color = '#ef4444';
+        }
+      });
+      document.getElementById('quizScore').textContent = 'النتيجة النهائية: ' + score + ' من ' + questions.length;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>
